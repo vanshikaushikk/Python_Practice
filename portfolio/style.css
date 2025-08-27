@@ -1,0 +1,103 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f8f8f8;
+  }
+  
+  nav {
+    background: #333;
+    padding: 10px 0;
+    border-radius: 10px;
+  }
+  
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+  }
+  
+  nav ul li {
+    margin: 0 15px;
+  }
+  
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  nav ul li a.active, nav ul li a:hover {
+    color: #ff9800;
+  }
+  
+  section {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+  }
+  
+  /* Home page image */
+  .profile-pic {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto;
+  }
+  
+  /* Resume styles */
+  .resume-container {
+    max-width: 800px;
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .resume-header {
+    text-align: center;
+  }
+  .resume-header h1 {
+    margin-bottom: 5px;
+  }
+  h2 {
+    color: #444;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+  }
+  .section {
+    margin-top: 20px;
+  }
+  .download-btn {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  /* Contact form styles */
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  form input, form textarea, form select, form button {
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 1em;
+  }
+  form button {
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  form button:hover {
+    background: #ff9800;
+  }
+  

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vanshika Kaushik — Portfolio</title>
+  <meta name="description" content="Portfolio website of Vanshika Kaushik — M.Tech student, ML researcher." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;   /* dark */
+      --panel: #11141a;
+      --text: #e7edf2;
+      --muted: #9fb0c0;
+      --brand: #66e3ff;
+      --brand-2: #7cffc4;
+      --card: #151a22;
+      --border: #223046;
+      --shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;   /* light */
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #2563eb;
+      --brand-2: #14b8a6;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 8px 20px rgba(2, 8, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+
+    /* Layout */
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { font-weight: 800; letter-spacing: 0.2px; }
+    .logo .dot { color: var(--brand); }
+    nav a { color: var(--muted); text-decoration: none; margin: 0 10px; padding: 8px 10px; border-radius: 10px; }
+    nav a:hover, nav a.active { color: var(--text); background: var(--card); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--panel);
+      color: var(--text); padding: 10px 14px; border-radius: 12px; text-decoration: none; cursor: pointer; box-shadow: var(--shadow);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #041017; font-weight: 700; }
+
+    /* Hero */
+    .hero { padding: 72px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    .pill { display: inline-block; font-size: 12px; padding: 6px 10px; border: 1px solid var(--border); color: var(--muted); border-radius: 999px; }
+    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 14px 0; }
+    .lead { color: var(--muted); font-size: 18px; }
+    .hero-card { background: linear-gradient(180deg, color-mix(in oklab, var(--card) 70%, transparent), var(--card)); border: 1px solid var(--border); padding: 18px; border-radius: 16px; box-shadow: var(--shadow); }
+    .hero-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+    /* Sections */
+    section { padding: 60px 0; border-top: 1px dashed var(--border); }
+    .section-title { font-size: 28px; margin: 0 0 6px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .about .card { background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill { background: var(--card); border: 1px solid var(--border); padding: 14px; border-radius: 12px; }
+    .skill h4 { margin: 0 0 6px; font-size: 16px; }
+    .bar { height: 10px; background: #1b2533; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width 1.2s ease; }
+
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter-btn { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #041017; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); display: flex; flex-direction: column; }
+    .project img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--border); }
+    .project .content { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .tag { font-size: 12px; padding: 4px 8px; background: #101923; border: 1px solid var(--border); color: var(--muted); border-radius: 999px; }
+
+    /* Contact */
+    form { display: grid; gap: 12px; background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 14px; box-shadow: var(--shadow); }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+    textarea { min-height: 120px; }
+
+    /* Footer */
+    footer { padding: 28px 0 60px; color: var(--muted); text-align: center; }
+
+    /* Utilities */
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .spacer { height: 12px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      nav { display: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Vanshika<span class="dot">.</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn" aria-label="Toggle theme">🌗 Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <span class="pill">M.Tech • ML Research • Web Dev</span>
+          <h1>Hi, I’m <span style="color:var(--brand)">Vanshika</span> — I build smart, clean web experiences.</h1>
+          <p class="lead">M.Tech student researching Cardiovascular Disease detection using Machine Learning. I love turning data & ideas into usable, beautiful products.</p>
+          <div class="row" style="margin-top:14px">
+            <a class="btn primary" href="#projects">See my work</a>
+            <a class="btn" href="mailto:you@example.com">Email me</a>
+            <a class="btn" href="resume.pdf" download>Download CV</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <!-- Replace the image source below with your photo -->
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Vanshika working on laptop" />
+          <div class="spacer"></div>
+          <div class="row">
+            <a class="btn" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn" href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" href="#contact">Hire Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">A quick snapshot of who I am and what I do.</p>
+      <div class="about">
+        <div class="card">
+          <h3>Who am I?</h3>
+          <p>I’m a developer and researcher focused on the intersection of <strong>frontend engineering</strong> and <strong>machine learning</strong>. I care about clean design, accessibility, and performance.</p>
+          <p>Currently pursuing <strong>M.Tech</strong>, working on <em>Cardiovascular Disease detection</em> using ML. When I’m not coding, I enjoy reading about UI trends and helping peers with research workflows.</p>
+        </div>
+        <div class="card">
+          <h3>Highlights</h3>
+          <ul>
+            <li>💡 Built 10+ responsive web projects</li>
+            <li>🧪 Hands-on with scikit-learn, XGBoost, model evaluation</li>
+            <li>📊 Comfortable with data cleaning & visualization</li>
+            <li>🎯 Strong communicator; explain in Hindi on request</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Hover to preview, scroll to animate.</p>
+      <div class="skills">
+        <div class="skill" data-level="90">
+          <h4>HTML/CSS</h4>
+          <div class="bar" aria-label="HTML/CSS proficiency"><span></span></div>
+        </div>
+        <div class="skill" data-level="82">
+          <h4>JavaScript</h4>
+          <div class="bar"><span></span></div>
+        </div>
+        <div class="skill" data-level="75">
+          <h4>React (Basics)</h4>
+          <div class="bar"><span></span></div>
+        </div>
+        <div class="skill" data-level="80">
+          <h4>Python (ML)</h4>
+          <div class="bar"><span></span></div>
+        </div>
+        <div class="skill" data-level="72">
+          <h4>UI/UX & Accessibility</h4>
+          <div class="bar"><span></span></div>
+        </div>
+        <div class="skill" data-level="70">
+          <h4>Git & CLI</h4>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Filter by type to explore selected work.</p>
+
+      <div class="filters" role="tablist" aria-label="Project filters">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="web" role="tab">Web</button>
+        <button class="filter-btn" data-filter="ml" role="tab">ML</button>
+        <button class="filter-btn" data-filter="ui" role="tab">UI</button>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <!-- Project card template examples -->
+        <article class="project" data-tags="web ui">
+          <img src="https://images.unsplash.com/photo-1461344577544-4e5dc9487184?q=80&w=1280&auto=format&fit=crop" alt="Landing page" />
+          <div class="content">
+            <h3>Modern Landing Page</h3>
+            <p>Responsive website with smooth animations and accessible components.</p>
+            <div class="tags">
+              <span class="tag">Web</span><span class="tag">UI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-tags="ml web">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1280&auto=format&fit=crop" alt="ML dashboard" />
+          <div class="content">
+            <h3>CVD Risk Dashboard</h3>
+            <p>Frontend for visualizing model predictions and patient risk scores.</p>
+            <div class="tags">
+              <span class="tag">ML</span><span class="tag">Web</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-tags="ui">
+          <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1280&auto=format&fit=crop" alt="Design system" />
+          <div class="content">
+            <h3>Mini Design System</h3>
+            <p>Reusable components (buttons, inputs, cards) with tokens and docs.</p>
+            <div class="tags">
+              <span class="tag">UI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-tags="ml">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1280&auto=format&fit=crop" alt="Notebook" />
+          <div class="content">
+            <h3>Heart Disease Classifier</h3>
+            <p>XGBoost-based model trained on Kaggle dataset; metrics & confusion matrix.</p>
+            <div class="tags">
+              <span class="tag">ML</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-tags="web">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1280&auto=format&fit=crop" alt="Portfolio" />
+          <div class="content">
+            <h3>Portfolio Template</h3>
+            <p>Starter that you can clone, customize, and deploy in minutes.</p>
+            <div class="tags">
+              <span class="tag">Web</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-tags="ui web">
+          <img src="https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?q=80&w=1280&auto=format&fit=crop" alt="Ecommerce UI" />
+          <div class="content">
+            <h3>E‑commerce UI</h3>
+            <p>Product cards, filters, and cart UI with clean motion.</p>
+            <div class="tags">
+              <span class="tag">UI</span><span class="tag">Web</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Let’s build something together.</p>
+      <form id="contactForm" action="mailto:you@example.com" method="POST" enctype="text/plain">
+        <div class="row">
+          <input name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email" required />
+        </div>
+        <input name="subject" placeholder="Subject" />
+        <textarea name="message" placeholder="Message" required></textarea>
+        <div class="row">
+          <button class="btn primary" type="submit">Send Message</button>
+          <button class="btn" type="reset">Reset</button>
+        </div>
+        <small style="color:var(--muted)">Tip: replace <code>you@example.com</code> with your address. For a backend‑free form, connect Formspree or Netlify Forms.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Vanshika Kaushik · Built with pure HTML/CSS/JS · <a href="#home" style="color:var(--brand)">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // --- Active nav link on scroll
+    const sections = [...document.querySelectorAll('main section')];
+    const navLinks = [...document.querySelectorAll('header nav a')];
+    const setActive = () => {
+      const y = window.scrollY + 120;
+      let current = sections[0].id;
+      sections.forEach(s => { if (y >= s.offsetTop) current = s.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // --- Theme toggle with localStorage
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // --- Skills bars animate on intersection
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const level = el.dataset.level || 0;
+          el.querySelector('.bar > span').style.width = level + '%';
+          skillObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.skill').forEach(s => skillObserver.observe(s));
+
+    // --- Project filtering
+    const buttons = [...document.querySelectorAll('.filter-btn')];
+    const cards = [...document.querySelectorAll('#projectGrid .project')];
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        const tags = c.dataset.tags.split(' ');
+        const show = f === 'all' || tags.includes(f);
+        c.style.display = show ? 'flex' : 'none';
+      });
+    }));
+
+    // --- Contact form UX (prevent empty mailto on some browsers)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      // Simple validation already via required attrs. You can enhance here.
+    });
+
+    // --- Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Replace placeholders quickly (OPTIONAL):
+    // Search for 'you@example.com', 'your-username', 'your-linkedin' and update.
+  </script>
+</body>
+</html>

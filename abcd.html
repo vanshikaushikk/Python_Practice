@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vanshika | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; padding:0; }
+    header, nav, section, footer { padding:20px; }
+    nav { background:#222; color:white; }
+    nav a { color:white; margin:0 15px; text-decoration:none; }
+    .project { border:1px solid #e0e0e0; margin-bottom:20px; padding:15px; border-radius:5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vanshika</h1>
+    <p>Web Developer | Designer | Problem Solver</p>
+  </header>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Welcome to my portfolio! I specialize in web development and design...</p>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div id="project-list"></div>
+  </section>
+  <section id="skills">
+    <h2>Skills & Technologies</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>React, Vue, Angular</li>
+      <li>Node.js, Express</li>
+      <li>Figma, Adobe XD</li>
+    </ul>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required><br>
+      <input type="email" placeholder="Your Email" required><br>
+      <textarea placeholder="Message" required></textarea><br>
+      <button type="submit">Send</button>
+    </form>
+    <p>Or email: vnshkkaushik@gmail.com</p>
+  </section>
+  <footer>
+    <p>&copy; 2025 Your Name. All rights reserved.</p>
+  </footer>
+  <script>
+    // Example of dynamic projects
+    const projects = [
+      { title: "Project One", desc: "Brief about project one.", link: "#", img: "https://via.placeholder.com/120" },
+      { title: "Project Two", desc: "Brief about project two.", link: "#", img: "https://via.placeholder.com/120" }
+    ];
+    const container = document.getElementById('project-list');
+    projects.forEach(project => {
+      const el = document.createElement('div');
+      el.className = 'project';
+      el.innerHTML = `<img src="${project.img}" alt="${project.title}" style="float:left; margin-right:10px;" width="120">
+        <strong>${project.title}</strong>
+        <p>${project.desc}</p>
+        <a href="${project.link}">View Project</a>`;
+      container.appendChild(el);
+    });
+  </script>
+</body>
+</html>
